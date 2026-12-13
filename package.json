@@ -1,0 +1,10 @@
+{
+  "name": "@dreamnet/memfile-openai-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Always-on Streamable HTTP MCP server & OpenAI Apps/Codex Skill connecting ChatGPT, OpenAI Responses API, Agents SDK, and Codex CLI directly to MemFile canonical project memory.",
+  "scripts": {
+    "test": "node --test test/mcp-worker.test.mjs"
+  }
+}
