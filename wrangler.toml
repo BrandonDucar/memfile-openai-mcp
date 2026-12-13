@@ -5,3 +5,7 @@ compatibility_date = "2026-05-07"
 [vars]
 MEMFILE_API_BASE = "https://memfile-d1-tenant-api.dreamnet-intel.workers.dev"
 MEMFILE_PORTAL_URL = "https://dreamnet-code-studio.pages.dev/memfile-wizard/"
+
+[[services]]
+binding = "MEMFILE_API"
+service = "memfile-d1-tenant-api"
