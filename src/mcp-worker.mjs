@@ -234,11 +234,19 @@ export function createMemfileOpenAiMcpWorker({ fetchImpl = (...a) => fetch(...a)
         });
       }
 
+      const upstreamFetch = (subPath, init = {}) => {
+        const targetUrl = `${apiBase}${subPath}`;
+        if (env.MEMFILE_API && typeof env.MEMFILE_API.fetch === 'function') {
+          return env.MEMFILE_API.fetch(new Request(targetUrl, init));
+        }
+        return fetchImpl(targetUrl, init);
+      };
+
       if (method === 'GET' && path === '/health') {
         let upstreamOk = false;
         let upstreamVersion = null;
         try {
-          const r = await fetchImpl(`${apiBase}/health`);
+          const r = await upstreamFetch('/health');
           if (r.ok) {
             const j = await r.json();
             upstreamOk = Boolean(j?.dbOk);
@@ -364,7 +372,7 @@ export function createMemfileOpenAiMcpWorker({ fetchImpl = (...a) => fetch(...a)
             }
             const headers = { 'content-type': 'application/json' };
             if (tenantKey) headers['x-api-key'] = tenantKey;
-            const res = await fetchImpl(`${apiBase}${subPath}`, {
+            const res = await upstreamFetch(subPath, {
               method: httpMethod,
               headers,
               body: body ? JSON.stringify(body) : undefined,
